@@ -24,6 +24,6 @@ This file is the single tracker. A task's box is ticked in its own pull request,
 - [x] **D-2 · Decode and version addresses**
   - After: D-1.
   - Done when: both addresses of `docs/interface.md` work with satnogs-decoders pinned to one version. Tests decode the real GRBBeta frames in `tests/data/`. A frame that cannot be decoded is an entry in the answer, with a test. Field names pass through unchanged and the service converts nothing. The README credits SatNOGS for the frames under CC BY-SA 4.0. The open points in `docs/interface.md` are settled with the owner and written into that file.
-- [ ] **D-3 · Container that reports its commit**
+- [x] **D-3 · Container that reports its commit**
   - After: D-2.
   - Done when: a container image builds in the public test run, and the running container answers the version address with the commit it was built from and the library version. Containers cannot be built inside the local sandbox, so the public test run is where this is proven.
