@@ -41,6 +41,17 @@ curl -X POST http://127.0.0.1:8000/v1/decode \
 
 `SERVICE_COMMIT` tells the service which commit it runs. Without it, the service reports `unknown`. `decoder` is the name of any decoder module in the pinned satnogs-decoders version, such as `grbbeta`. The addresses, errors and limits are in [`docs/interface.md`](docs/interface.md).
 
+## How to run the container
+
+```sh
+docker build --build-arg SERVICE_COMMIT=$(git rev-parse HEAD) -t sattinel-decoder .
+docker run --rm -p 127.0.0.1:8000:8000 sattinel-decoder
+```
+
+Whoever builds or hosts the container must pass the commit as `SERVICE_COMMIT`, either as a build argument or as an environment variable. Otherwise the service reports `unknown`. It listens on port 8000, or on the port named in `PORT` when that is set.
+
+Every pull request builds the container in public, starts it, and runs `tests/check_container.py` against it. That script fails unless the version address gives the commit that was built and the pinned library version, and one real frame decodes.
+
 ## Test data
 
 `tests/data/grbbeta-frames.txt` holds real telemetry frames of the GRBBeta satellite, received by the [SatNOGS](https://satnogs.org) network and downloaded from the [SatNOGS DB](https://db.satnogs.org). They are used under the [Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/), with credit to SatNOGS and its station operators. The frames are unchanged; the file's comment lines give the download date. That file stays under CC BY-SA 4.0, not under the AGPLv3 that covers the code.
